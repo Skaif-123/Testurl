@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Epicor GST Integration</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+            body {
+                background-color: #f4f6f9;
+            }
+
+            .navbar-custom {
+                background: linear-gradient(90deg, #003366, #00509e);
+            }
+
+            .navbar-brand {
+                color: white !important;
+                font-weight: 600;
+                font-size: 22px;
+            }
+
+            .nav-link {
+                color: white !important;
+                font-weight: 500;
+            }
+
+                .nav-link:hover {
+                    color: #ffd700 !important;
+                }
+
+            .main-container {
+                min-height: 80vh;
+                padding-top: 20px;
+            }
+
+            .footer-custom {
+                background-color: #003366;
+                color: white;
+                padding: 15px;
+                text-align: center;
+            }
+
+            .portal-badge {
+                background-color: #28a745;
+                color: white;
+                padding: 4px 10px;
+                border-radius: 15px;
+                font-size: 12px;
+                margin-left: 10px;
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom shadow">
+            <div class="container-fluid">
+
+                <a class="navbar-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Epicor GST Portal Integration
+                </a>
+
+                <span class="portal-badge">
+                    Connected
+                </span>
+
+                <button class="navbar-toggler bg-light"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="navbarContent">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="#">
+                                Generate E-Invoice
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="#">
+                                Cancel E-Invoice
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="#">
+                                E-Way Bill
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Privacy">
+                                About
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN BODY -->
+    <div class="container-fluid main-container">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer-custom">
+        <div>
+            <strong>Epicor GST Integration Portal</strong>
+        </div>
+
+        <div>
+            E-Invoice | E-Way Bill | IRN Cancellation | GST Compliance
+        </div>
+
+        <div>
+            © @DateTime.Now.Year - Developed for Epicor ERP Integration
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

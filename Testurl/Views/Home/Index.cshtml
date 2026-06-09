@@ -1,0 +1,159 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid">
+
+    <!-- Welcome Banner -->
+    <div class="p-4 mb-4 bg-white rounded shadow-sm">
+        <h1 class="display-5 fw-bold text-primary">
+            Epicor GST Integration Portal
+        </h1>
+
+        <p class="lead">
+            Manage E-Invoices, E-Way Bills, IRN Status, and GST Portal
+            transactions directly from Epicor ERP.
+        </p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Total E-Invoices</h5>
+                    <h2 class="text-primary">125</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>IRN Generated</h5>
+                    <h2 class="text-success">120</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Cancelled</h5>
+                    <h2 class="text-danger">3</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>GST Portal Status</h5>
+                    <h2 class="text-success">Online</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Integration Flow -->
+    <div class="card shadow mt-4">
+        <div class="card-header bg-primary text-white">
+            Integration Flow
+        </div>
+
+        <div class="card-body text-center">
+
+            <h5>
+                Epicor ERP
+                ➜
+                Integration API
+                ➜
+                GST IRP Portal
+                ➜
+                Response Back to Epicor
+            </h5>
+
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="card shadow mt-4">
+
+        <div class="card-header bg-primary text-white">
+            Recent E-Invoice Transactions
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Invoice No</th>
+                        <th>Customer</th>
+                        <th>Invoice Date</th>
+                        <th>IRN Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>466910</td>
+                        <td>ABC Industries</td>
+                        <td>08-Jun-2026</td>
+                        <td>
+                            <span class="badge bg-success">
+                                Generated
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>466911</td>
+                        <td>XYZ Ltd</td>
+                        <td>08-Jun-2026</td>
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>466912</td>
+                        <td>Global Tech</td>
+                        <td>08-Jun-2026</td>
+                        <td>
+                            <span class="badge bg-danger">
+                                Failed
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="text-center mt-4">
+
+        <button class="btn btn-success btn-lg me-2">
+            Generate E-Invoice
+        </button>
+
+        <button class="btn btn-danger btn-lg me-2">
+            Cancel E-Invoice
+        </button>
+
+        <button class="btn btn-primary btn-lg">
+            Generate E-Way Bill
+        </button>
+
+    </div>
+
+</div>
